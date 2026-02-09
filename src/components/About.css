@@ -34,10 +34,9 @@
   overflow: hidden;
 }
 
-.placeholder-emoji {
-  font-size: 8rem;
-  filter: grayscale(100%);
-  opacity: 0.8;
+.placeholder-icon {
+  font-size: 6rem;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .profile-photo {
@@ -71,8 +70,9 @@
   animation: float 4s ease-in-out infinite;
 }
 
-.floating-badge span {
+.badge-icon {
   font-size: 1.2rem;
+  color: var(--primary);
 }
 
 .badge-1 {
@@ -113,14 +113,17 @@
 }
 
 .highlight-icon {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
+  color: var(--primary);
 }
 
 /* Stats Grid */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 .stat-card {

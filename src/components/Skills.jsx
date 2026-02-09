@@ -1,12 +1,13 @@
 import { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { FaCode, FaServer, FaTools, FaGraduationCap, FaUsers, FaLightbulb } from 'react-icons/fa';
 import { skills } from '../data/portfolioData';
 import './Skills.css';
 
 const categories = [
-  { id: 'frontend', label: 'Frontend', icon: '🎨' },
-  { id: 'backend', label: 'Backend', icon: '⚙️' },
-  { id: 'tools', label: 'Araçlar', icon: '🛠️' },
+  { id: 'frontend', label: 'Frontend', Icon: FaCode },
+  { id: 'backend', label: 'Backend', Icon: FaServer },
+  { id: 'tools', label: 'Araçlar', Icon: FaTools },
 ];
 
 const Skills = () => {
@@ -39,7 +40,7 @@ const Skills = () => {
               className={`tab-btn ${activeCategory === category.id ? 'active' : ''}`}
               onClick={() => setActiveCategory(category.id)}
             >
-              <span className="tab-icon">{category.icon}</span>
+              <category.Icon className="tab-icon" />
               {category.label}
             </button>
           ))}
@@ -72,17 +73,17 @@ const Skills = () => {
           transition={{ duration: 0.6, delay: 0.5 }}
         >
           <div className="extra-card">
-            <div className="extra-icon">🎯</div>
+            <div className="extra-icon"><FaGraduationCap /></div>
             <h4>Sürekli Öğrenme</h4>
             <p>Yeni teknolojileri öğrenmeye ve kendimi geliştirmeye devam ediyorum</p>
           </div>
           <div className="extra-card">
-            <div className="extra-icon">🤝</div>
+            <div className="extra-icon"><FaUsers /></div>
             <h4>Takım Çalışması</h4>
             <p>Agile metodolojiler ile ekip içi iş birliği deneyimim var</p>
           </div>
           <div className="extra-card">
-            <div className="extra-icon">💡</div>
+            <div className="extra-icon"><FaLightbulb /></div>
             <h4>Problem Çözme</h4>
             <p>Karmaşık problemlere yaratıcı çözümler üretmeyi seviyorum</p>
           </div>

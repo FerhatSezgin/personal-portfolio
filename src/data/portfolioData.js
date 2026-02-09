@@ -23,7 +23,6 @@ export const stats = [
   { label: "Yıl Deneyim", value: "2+" },
   { label: "Tamamlanan Proje", value: "10+" },
   { label: "Mutlu Müşteri", value: "10+" },
-  { label: "GitHub Stars", value: "20+" },
 ];
 
 export const skills = {

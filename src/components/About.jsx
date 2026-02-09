@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { FaCode, FaRocket, FaUsers, FaStar } from 'react-icons/fa';
+import { FaCode, FaRocket, FaUsers, FaStar, FaMapMarkerAlt, FaEnvelope, FaBriefcase, FaReact, FaNodeJs } from 'react-icons/fa';
 import { personalInfo, stats } from '../data/portfolioData';
 import './About.css';
 
@@ -41,15 +41,15 @@ const About = () => {
                 <img src={personalInfo.avatar} alt={personalInfo.name} className="profile-photo" />
               ) : (
                 <div className="image-placeholder">
-                  <span className="placeholder-emoji">👨‍💻</span>
+                  <FaCode className="placeholder-icon" />
                 </div>
               )}
               <div className="image-border"></div>
               <div className="floating-badge badge-1">
-                <span>🚀</span> React
+                <FaReact className="badge-icon" /> React
               </div>
               <div className="floating-badge badge-2">
-                <span>💻</span> Node.js
+                <FaNodeJs className="badge-icon" /> Node.js
               </div>
             </div>
           </motion.div>
@@ -72,15 +72,15 @@ const About = () => {
 
             <div className="about-highlights">
               <div className="highlight-item">
-                <span className="highlight-icon">📍</span>
+                <FaMapMarkerAlt className="highlight-icon" />
                 <span>{personalInfo.location}</span>
               </div>
               <div className="highlight-item">
-                <span className="highlight-icon">📧</span>
+                <FaEnvelope className="highlight-icon" />
                 <span>{personalInfo.email}</span>
               </div>
               <div className="highlight-item">
-                <span className="highlight-icon">🎯</span>
+                <FaBriefcase className="highlight-icon" />
                 <span>Freelance için uygun</span>
               </div>
             </div>

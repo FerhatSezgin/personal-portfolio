@@ -66,7 +66,7 @@ const Hero = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <span className="wave">👋</span> Merhaba, ben
+            Merhaba, ben
           </motion.p>
 
           <motion.h1
