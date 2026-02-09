@@ -8,7 +8,7 @@ export const personalInfo = {
   bio: `Merhaba! Ben tutkulu bir yazılım geliştiriciyim. Modern web teknolojileri ile 
         kullanıcı dostu ve performanslı uygulamalar geliştirmeyi seviyorum. 
         Sürekli öğrenmeye ve kendimi geliştirmeye devam ediyorum.`,
-  email: "fsezgin4156@gmail.com",
+  email: "ferhatsezgin07@gmail.com",
   location: "İstanbul, Türkiye",
   avatar: "/profil.jpeg", // Profil resmi
   resumeUrl: "#", // CV linki
