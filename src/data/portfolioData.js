@@ -8,7 +8,7 @@ export const personalInfo = {
   bio: `Merhaba! Ben tutkulu bir yazılım geliştiriciyim. Modern web teknolojileri ile 
         kullanıcı dostu ve performanslı uygulamalar geliştirmeyi seviyorum. 
         Sürekli öğrenmeye ve kendimi geliştirmeye devam ediyorum.`,
-  email: "email@example.com",
+  email: "fsezgin4156@gmail.com",
   location: "İstanbul, Türkiye",
   avatar: null, // Profil resmi URL'si
   resumeUrl: "#", // CV linki
@@ -23,9 +23,9 @@ export const socialLinks = {
 
 export const stats = [
   { label: "Yıl Deneyim", value: "2+" },
-  { label: "Tamamlanan Proje", value: "15+" },
+  { label: "Tamamlanan Proje", value: "10+" },
   { label: "Mutlu Müşteri", value: "10+" },
-  { label: "GitHub Stars", value: "50+" },
+  { label: "GitHub Stars", value: "20+" },
 ];
 
 export const skills = {
