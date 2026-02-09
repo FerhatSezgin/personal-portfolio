@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaTwitter, FaDownload } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaDownload } from 'react-icons/fa';
 import { HiArrowDown } from 'react-icons/hi';
 import { personalInfo, socialLinks } from '../data/portfolioData';
 import './Hero.css';
@@ -124,9 +124,6 @@ const Hero = () => {
             </a>
             <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="social-link">
               <FaLinkedin />
-            </a>
-            <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="social-link">
-              <FaTwitter />
             </a>
           </motion.div>
         </motion.div>

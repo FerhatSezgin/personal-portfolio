@@ -37,9 +37,13 @@ const About = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <div className="about-image">
-              <div className="image-placeholder">
-                <span className="placeholder-emoji">👨‍💻</span>
-              </div>
+              {personalInfo.avatar ? (
+                <img src={personalInfo.avatar} alt={personalInfo.name} className="profile-photo" />
+              ) : (
+                <div className="image-placeholder">
+                  <span className="placeholder-emoji">👨‍💻</span>
+                </div>
+              )}
               <div className="image-border"></div>
               <div className="floating-badge badge-1">
                 <span>🚀</span> React

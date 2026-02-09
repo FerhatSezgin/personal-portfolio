@@ -3,6 +3,9 @@ import { useState, useEffect } from 'react';
 // En üste sabitlenecek projeler (sırayla)
 const PINNED_REPOS = ['iqtestgame', 'muhasebeuygulamasi'];
 
+// Gizlenecek projeler (gösterilmeyecek) - KÜÇÜK HARFLE YAZIN!
+const HIDDEN_REPOS = ['2drpggame', 'react', 'unity2d-actionrpg', 'medkalotomasyonsistemi'];
+
 const useGithubRepos = (username) => {
   const [repos, setRepos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -27,9 +30,10 @@ const useGithubRepos = (username) => {
 
         const data = await response.json();
         
-        // Fork olmayan projeleri filtrele
+        // Fork olmayan ve gizli olmayan projeleri filtrele
         const filteredRepos = data
           .filter(repo => !repo.fork)
+          .filter(repo => !HIDDEN_REPOS.includes(repo.name.toLowerCase()))
           .map(repo => ({
             id: repo.id,
             title: repo.name,

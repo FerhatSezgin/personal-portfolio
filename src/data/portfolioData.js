@@ -10,15 +10,13 @@ export const personalInfo = {
         Sürekli öğrenmeye ve kendimi geliştirmeye devam ediyorum.`,
   email: "fsezgin4156@gmail.com",
   location: "İstanbul, Türkiye",
-  avatar: null, // Profil resmi URL'si
+  avatar: "/profil.jpeg", // Profil resmi
   resumeUrl: "#", // CV linki
 };
 
 export const socialLinks = {
   github: "https://github.com/FerhatSezgin",
   linkedin: "https://linkedin.com/in/",
-  twitter: "https://twitter.com/",
-  instagram: "https://instagram.com/",
 };
 
 export const stats = [
@@ -30,28 +28,21 @@ export const stats = [
 
 export const skills = {
   frontend: [
-    { name: "React", level: 90 },
-    { name: "JavaScript", level: 85 },
-    { name: "TypeScript", level: 75 },
-    { name: "HTML/CSS", level: 95 },
-    { name: "Next.js", level: 70 },
-    { name: "Tailwind CSS", level: 80 },
+    { name: "React", level: 85 },
+    { name: "Next.js", level: 60 },
+    { name: "JavaScript", level: 80 },
+    { name: "HTML/CSS", level: 90 },
   ],
   backend: [
-    { name: "Node.js", level: 75 },
-    { name: "Express.js", level: 70 },
-    { name: "Python", level: 65 },
-    { name: "MongoDB", level: 70 },
-    { name: "PostgreSQL", level: 60 },
-    { name: "REST API", level: 85 },
+    { name: "C#", level: 75 },
+    { name: "SQL", level: 70 },
+    { name: "PHP", level: 65 },
   ],
   tools: [
-    { name: "Git & GitHub", level: 90 },
-    { name: "VS Code", level: 95 },
-    { name: "Docker", level: 55 },
-    { name: "Figma", level: 60 },
-    { name: "Linux", level: 65 },
-    { name: "Agile/Scrum", level: 70 },
+    { name: "Git & GitHub", level: 80 },
+    { name: "VS Code", level: 90 },
+    { name: "SQL Server", level: 70 },
+    { name: "Unity", level: 65 },
   ],
 };
 
@@ -118,7 +109,7 @@ export const experiences = [
     position: "Junior Developer",
     duration: "2023 - 2024",
     description: "Full-stack geliştirme. Yeni özellikler ekleme ve bug fix.",
-    technologies: ["JavaScript", "Node.js", "MongoDB"],
+    technologies: ["JavaScript", "Node.js"],
   },
   {
     id: 3,

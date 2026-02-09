@@ -58,20 +58,9 @@ const Skills = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
-              whileHover={{ scale: 1.02 }}
+              whileHover={{ scale: 1.05 }}
             >
-              <div className="skill-header">
-                <span className="skill-name">{skill.name}</span>
-                <span className="skill-level">{skill.level}%</span>
-              </div>
-              <div className="skill-bar">
-                <motion.div
-                  className="skill-progress"
-                  initial={{ width: 0 }}
-                  animate={{ width: `${skill.level}%` }}
-                  transition={{ duration: 1, delay: 0.5 + index * 0.1 }}
-                />
-              </div>
+              <span className="skill-name">{skill.name}</span>
             </motion.div>
           ))}
         </motion.div>

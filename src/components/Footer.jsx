@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedin, FaTwitter, FaHeart, FaArrowUp } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaHeart, FaArrowUp } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { personalInfo, socialLinks, navLinks } from '../data/portfolioData';
 import './Footer.css';
@@ -48,9 +48,6 @@ const Footer = () => {
               </a>
               <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer">
                 <FaLinkedin />
-              </a>
-              <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer">
-                <FaTwitter />
               </a>
             </div>
           </div>

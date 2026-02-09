@@ -1,11 +1,18 @@
 import { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { FaPaperPlane, FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { FaPaperPlane, FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin } from 'react-icons/fa';
+import emailjs from '@emailjs/browser';
 import { personalInfo, socialLinks } from '../data/portfolioData';
 import './Contact.css';
 
+// EmailJS Ayarları
+const EMAILJS_SERVICE_ID = 'service_xfq7bce';
+const EMAILJS_TEMPLATE_ID = 'template_qg9udeu';
+const EMAILJS_PUBLIC_KEY = 'RdKYEu7kvH0tafQwq';
+
 const Contact = () => {
   const ref = useRef(null);
+  const formRef = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [formData, setFormData] = useState({
     name: '',
@@ -14,6 +21,7 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -25,15 +33,27 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulated form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    
-    setIsSubmitting(false);
-    setSubmitted(true);
-    setFormData({ name: '', email: '', message: '' });
-    
-    setTimeout(() => setSubmitted(false), 5000);
+    setError(false);
+
+    try {
+      // EmailJS ile e-posta gönder
+      await emailjs.sendForm(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        EMAILJS_PUBLIC_KEY
+      );
+
+      setSubmitted(true);
+      setFormData({ name: '', email: '', message: '' });
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch (err) {
+      console.error('E-posta gönderme hatası:', err);
+      setError(true);
+      setTimeout(() => setError(false), 5000);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -97,14 +117,12 @@ const Contact = () => {
                 <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer">
                   <FaLinkedin />
                 </a>
-                <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer">
-                  <FaTwitter />
-                </a>
               </div>
             </div>
           </motion.div>
 
           <motion.form
+            ref={formRef}
             className="contact-form"
             onSubmit={handleSubmit}
             initial={{ opacity: 0, x: 50 }}
@@ -152,7 +170,7 @@ const Contact = () => {
 
             <motion.button
               type="submit"
-              className="btn btn-primary submit-btn"
+              className={`btn btn-primary submit-btn ${error ? 'error' : ''}`}
               disabled={isSubmitting}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -161,6 +179,8 @@ const Contact = () => {
                 <span className="loading">Gönderiliyor...</span>
               ) : submitted ? (
                 <span className="success">✓ Gönderildi!</span>
+              ) : error ? (
+                <span className="error-text">✕ Hata oluştu</span>
               ) : (
                 <>
                   <FaPaperPlane /> Mesaj Gönder
