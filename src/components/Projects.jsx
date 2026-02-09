@@ -1,12 +1,25 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaFolder } from 'react-icons/fa';
-import { projects } from '../data/portfolioData';
+import { FaGithub, FaExternalLinkAlt, FaFolder, FaStar, FaCodeBranch } from 'react-icons/fa';
+import { socialLinks } from '../data/portfolioData';
+import useGithubRepos from '../hooks/useGithubRepos';
 import './Projects.css';
+
+// GitHub username'i socialLinks'ten çıkar
+const getGithubUsername = () => {
+  try {
+    const url = new URL(socialLinks.github);
+    return url.pathname.split('/').filter(Boolean)[0];
+  } catch {
+    return 'FerhatSezgin'; // fallback
+  }
+};
 
 const Projects = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const username = getGithubUsername();
+  const { repos, loading, error } = useGithubRepos(username);
 
   return (
     <section id="projects" className="projects section">
@@ -18,11 +31,31 @@ const Projects = () => {
           transition={{ duration: 0.6 }}
         >
           <h2>Projelerim</h2>
-          <p>Üzerinde çalıştığım bazı projeler</p>
+          <p>GitHub'daki açık kaynak projelerim</p>
         </motion.div>
 
+        {loading && (
+          <div className="projects-loading">
+            <div className="loading-spinner"></div>
+            <p>Projeler yükleniyor...</p>
+          </div>
+        )}
+
+        {error && (
+          <div className="projects-error">
+            <p>⚠️ Projeler yüklenirken hata oluştu</p>
+            <span>{error}</span>
+          </div>
+        )}
+
+        {!loading && !error && repos.length === 0 && (
+          <div className="projects-empty">
+            <p>Henüz proje bulunamadı</p>
+          </div>
+        )}
+
         <div className="projects-grid">
-          {projects.map((project, index) => (
+          {repos.map((project, index) => (
             <motion.div
               key={project.id}
               className={`project-card ${project.featured ? 'featured' : ''}`}
@@ -32,13 +65,9 @@ const Projects = () => {
               whileHover={{ y: -10 }}
             >
               <div className="project-image">
-                {project.image ? (
-                  <img src={project.image} alt={project.title} />
-                ) : (
-                  <div className="image-placeholder">
-                    <FaFolder className="placeholder-icon" />
-                  </div>
-                )}
+                <div className="image-placeholder">
+                  <FaFolder className="placeholder-icon" />
+                </div>
                 <div className="project-overlay">
                   <div className="overlay-links">
                     {project.githubUrl && (
@@ -70,9 +99,18 @@ const Projects = () => {
               <div className="project-content">
                 <div className="project-header">
                   <h3 className="project-title">{project.title}</h3>
-                  {project.featured && (
-                    <span className="featured-badge">⭐ Öne Çıkan</span>
-                  )}
+                  <div className="project-stats">
+                    {project.stars > 0 && (
+                      <span className="stat">
+                        <FaStar /> {project.stars}
+                      </span>
+                    )}
+                    {project.forks > 0 && (
+                      <span className="stat">
+                        <FaCodeBranch /> {project.forks}
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <p className="project-description">{project.description}</p>
                 <div className="project-tech">
@@ -94,7 +132,7 @@ const Projects = () => {
           transition={{ duration: 0.6, delay: 0.6 }}
         >
           <a
-            href="https://github.com/FerhatSezgin"
+            href={socialLinks.github}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-secondary"
