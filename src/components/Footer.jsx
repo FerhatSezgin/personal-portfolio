@@ -57,9 +57,7 @@ const Footer = () => {
           <p>
             © {new Date().getFullYear()} {personalInfo.name}. Tüm hakları saklıdır.
           </p>
-          <p className="made-with">
-            Made with <FaHeart className="heart-icon" /> using React
-          </p>
+          
         </div>
       </div>
 

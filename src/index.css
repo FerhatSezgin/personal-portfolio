@@ -5,28 +5,29 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap");
 
 :root {
-  /* Colors */
-  --primary: #667eea;
-  --secondary: #764ba2;
-  --accent: #06b6d4;
-  --accent-pink: #ec4899;
+  /* Colors - Modern Sleek */
+  --primary: #818cf8;
+  --secondary: #a78bfa;
+  --accent: #22d3ee;
+  --accent-pink: #fb7185;
 
-  /* Dark Theme */
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #111118;
-  --bg-card: #16161d;
-  --bg-card-hover: #1e1e27;
+  /* Modern Dark Theme - Slate */
+  --bg-primary: #0c1222;
+  --bg-secondary: #131c31;
+  --bg-card: #172033;
+  --bg-card-hover: #1f2e4a;
 
   /* Text */
-  --text-primary: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
 
-  /* Gradients */
+  /* Gradients - More Vibrant */
   --gradient-primary: linear-gradient(
     135deg,
-    var(--primary) 0%,
-    var(--secondary) 100%
+    #667eea 0%,
+    #764ba2 50%,
+    #f472b6 100%
   );
   --gradient-accent: linear-gradient(
     135deg,
@@ -34,10 +35,10 @@
     var(--primary) 100%
   );
   --gradient-text: linear-gradient(
-    135deg,
-    var(--primary) 0%,
-    var(--accent) 50%,
-    var(--accent-pink) 100%
+    90deg,
+    #818cf8 0%,
+    #22d3ee 50%,
+    #fb7185 100%
   );
 
   /* Shadows */
