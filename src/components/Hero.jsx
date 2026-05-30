@@ -108,7 +108,7 @@ const Hero = () => {
             <a href="#contact" className="btn btn-primary">
               İletişime Geç
             </a>
-            <a href={personalInfo.resumeUrl} className="btn btn-secondary">
+            <a href={personalInfo.resumeUrl} download="Ferhat_Sezgin_CV.pdf" className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
               <FaDownload /> CV İndir
             </a>
           </motion.div>

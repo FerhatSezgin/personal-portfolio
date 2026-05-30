@@ -11,7 +11,7 @@ export const personalInfo = {
   email: "ferhatsezgin07@gmail.com",
   location: "İstanbul, Türkiye",
   avatar: "/profil.jpeg", // Profil resmi
-  resumeUrl: "#", // CV linki
+  resumeUrl: "/Ferhat_Sezgin_cv.pdf", // CV linki
 };
 
 export const socialLinks = {
