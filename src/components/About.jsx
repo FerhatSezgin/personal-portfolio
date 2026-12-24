@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { FaDownload, FaMapMarkerAlt } from 'react-icons/fa';
-import { personalInfo, stats, techStack, experiences } from '../data/portfolioData';
+import { personalInfo, stats, techStack, experiences, education } from '../data/portfolioData';
 import './About.css';
 
 const About = () => {
@@ -89,6 +89,25 @@ const About = () => {
                         {exp.position} <span className="experience-company">· {exp.company}</span>
                       </h3>
                       <p className="experience-desc">{exp.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="about-block">
+              <span className="about-sub-label">EĞİTİM</span>
+              <div className="experience-list">
+                {education.map((edu) => (
+                  <div key={edu.id} className="experience-row">
+                    <div className="experience-meta">
+                      <span className="experience-duration">{edu.duration}</span>
+                    </div>
+                    <div className="experience-body">
+                      <h3 className="experience-role">
+                        {edu.degree} <span className="experience-company">· {edu.school}</span>
+                      </h3>
+                      <p className="experience-desc">{edu.location}</p>
                     </div>
                   </div>
                 ))}

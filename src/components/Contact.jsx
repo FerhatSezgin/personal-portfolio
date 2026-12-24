@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { FaArrowRight, FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaArrowRight, FaEnvelope, FaPhone, FaMapMarkerAlt, FaGithub, FaLinkedin } from 'react-icons/fa';
 import emailjs from '@emailjs/browser';
 import { personalInfo, socialLinks } from '../data/portfolioData';
 import './Contact.css';
@@ -81,6 +81,16 @@ const Contact = () => {
                   <strong className="contact-detail-value">{personalInfo.email}</strong>
                 </div>
               </a>
+
+              {personalInfo.phone && (
+                <a href={personalInfo.phoneHref} className="contact-detail-row">
+                  <FaPhone className="contact-detail-icon" />
+                  <div>
+                    <span className="contact-detail-label">Telefon / WhatsApp</span>
+                    <strong className="contact-detail-value">{personalInfo.phone}</strong>
+                  </div>
+                </a>
+              )}
 
               <div className="contact-detail-row">
                 <FaMapMarkerAlt className="contact-detail-icon" />

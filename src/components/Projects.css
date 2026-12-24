@@ -45,6 +45,142 @@
   transform: scale(1.02);
 }
 
+/* Mobile 3-Phone Showcase (GymLog-inspired dark stage) */
+.project-preview-mobile-trio {
+  background: radial-gradient(circle at 50% 35%, #1c1917 0%, #09090b 75%);
+  padding: 1.35rem 1.25rem 0;
+  justify-content: flex-end;
+}
+
+.mobile-trio-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.phone-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background-color: #0b0f19;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  transition: transform var(--transition-base);
+}
+
+.phone-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.phone-frame-center {
+  width: 31%;
+  height: 96%;
+  z-index: 2;
+  border-color: rgba(251, 191, 36, 0.35);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom: none;
+}
+
+.phone-frame-side {
+  width: 27%;
+  height: 84%;
+  opacity: 0.9;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom: none;
+}
+
+.project-showcase-card:hover .phone-frame-center {
+  transform: translateY(-6px);
+}
+
+.project-showcase-card:hover .phone-frame-left {
+  transform: translate(-3px, -3px);
+}
+
+.project-showcase-card:hover .phone-frame-right {
+  transform: translate(3px, -3px);
+}
+
+/* Mobile Single-Phone Showcase (SuratPaket Mobile) */
+.project-preview-mobile-single {
+  background: radial-gradient(circle at 80% 30%, #1e293b 0%, #0b1120 75%);
+  padding: 1.5rem 1.75rem 0;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  color: #ffffff;
+}
+
+.mobile-single-info {
+  flex: 1;
+  align-self: center;
+  padding-bottom: 1.25rem;
+}
+
+.mobile-single-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: #fbbf24;
+  margin-bottom: 0.55rem;
+}
+
+.mobile-single-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+}
+
+.mobile-single-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mobile-single-list li {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+  padding-left: 0.85rem;
+  position: relative;
+}
+
+.mobile-single-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.42rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #fbbf24;
+}
+
+.phone-frame-single {
+  width: 36%;
+  height: 94%;
+  flex-shrink: 0;
+  border-color: rgba(251, 191, 36, 0.3);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom: none;
+}
+
+.project-showcase-card:hover .phone-frame-single {
+  transform: translateY(-6px);
+}
+
 /* Preview Themes */
 .preview-theme-dark {
   background: radial-gradient(circle at top right, #1e293b 0%, #090d16 70%);

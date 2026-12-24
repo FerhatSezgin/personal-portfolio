@@ -51,6 +51,35 @@ const Projects = () => {
                       className="project-preview-img"
                     />
                   </div>
+                ) : project.mobileImages && project.mobileImages.length === 3 ? (
+                  <div className="project-preview-frame project-preview-mobile-trio">
+                    <div className="mobile-trio-stage">
+                      <div className="phone-frame phone-frame-side phone-frame-left">
+                        <img src={project.mobileImages[0]} alt={`${project.title} ekran 1`} />
+                      </div>
+                      <div className="phone-frame phone-frame-center">
+                        <img src={project.mobileImages[1]} alt={`${project.title} ana ekran`} />
+                      </div>
+                      <div className="phone-frame phone-frame-side phone-frame-right">
+                        <img src={project.mobileImages[2]} alt={`${project.title} ekran 3`} />
+                      </div>
+                    </div>
+                  </div>
+                ) : project.mobileImages && project.mobileImages.length === 1 ? (
+                  <div className="project-preview-frame project-preview-mobile-single">
+                    <div className="mobile-single-info">
+                      <span className="mobile-single-badge">{project.mobileBadge}</span>
+                      <div className="mobile-single-title">Kurye Saha Paneli</div>
+                      <ul className="mobile-single-list">
+                        {project.mobileHighlights?.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="phone-frame phone-frame-single">
+                      <img src={project.mobileImages[0]} alt={project.title} />
+                    </div>
+                  </div>
                 ) : project.useLivePreview && project.liveUrl ? (
                   <div className="project-preview-frame project-preview-image-frame">
                     <ScaledIframe src={project.liveUrl} title={project.title} />

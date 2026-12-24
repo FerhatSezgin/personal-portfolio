@@ -1,4 +1,4 @@
-import { FaEnvelope, FaWhatsapp } from 'react-icons/fa';
+import { FaPhone, FaWhatsapp } from 'react-icons/fa';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
@@ -29,12 +29,12 @@ function App() {
 
       <div className="floating-actions" aria-label="Hızlı iletişim">
         <a
-          href={`mailto:${personalInfo.email}`}
+          href={personalInfo.phoneHref || `mailto:${personalInfo.email}`}
           className="floating-btn floating-btn-dark"
-          aria-label="E-posta gönder"
-          title="E-posta gönder"
+          aria-label="Telefon ile ara"
+          title={personalInfo.phone || 'İletişime geç'}
         >
-          <FaEnvelope />
+          <FaPhone />
         </a>
         <a
           href={whatsappHref}

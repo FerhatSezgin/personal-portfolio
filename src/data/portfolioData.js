@@ -1,25 +1,26 @@
-// Portfolio Data - Tüm içerikleri buradan kolayca güncelleyebilirsiniz
+// Portfolio Data - Tüm içerikler güncel CV ve gerçek projelere göre düzenlenmiştir
 
 export const personalInfo = {
   name: "Ferhat Sezgin",
   initials: "FS",
-  eyebrow: "YAZILIM GELİŞTİRİCİ · İSTANBUL",
+  eyebrow: "YAZILIM GELİŞTİRİCİ · KOCAELİ & İSTANBUL",
   headlineMain: "Kendi ürünlerimi geliştiriyor,",
-  headlineMuted: "işletmeler için web sitesi ve uygulama yapıyorum.",
-  title: "Full Stack Developer",
-  subtitle: "React, Next.js ve modern web teknolojileriyle hızlı, sade ve sonuç odaklı dijital ürünler.",
-  bio: `Merhaba! Ben Ferhat Sezgin. Modern web teknolojileri ile hızlı açılan, kullanıcı dostu ve sürdürülebilir web siteleri ile özel yazılımlar geliştiriyorum. Hem kendi ürünlerimi üretiyor hem de işletmelerin dijital süreçlerini kolaylaştıran çözümler sunuyorum.`,
+  headlineMuted: "işletmeler için web, mobil ve özel yazılımlar yapıyorum.",
+  title: "Frontend & Full Stack Developer",
+  subtitle: "React 19, Next.js 16, React Native & TypeScript ile ölçeklenebilir dijital ürünler.",
+  bio: `Kocaeli Üniversitesi Bilişim Sistemleri Mühendisliği son sınıf öğrencisiyim. Next.js, React Native (Expo), Electron.js ve TypeScript ile çok kiracılı (multi-tenant), gerçek zamanlı ve çapraz platform yazılımlar geliştiriyorum. İç Mimarlık geçmişimin getirdiği tasarım hassasiyetini modern yazılım mimarisiyle birleştirerek hızlı, sade ve sonuç odaklı ürünler üretiyorum.`,
   email: "ferhatsezgin07@gmail.com",
-  location: "İstanbul, Türkiye",
+  phone: "+90 541 243 4716",
+  phoneHref: "tel:+905412434716",
+  whatsappNumber: "905412434716",
+  location: "Kocaeli - İstanbul, Türkiye",
   avatar: "/profil.jpeg",
   resumeUrl: "/Ferhat_Sezgin_cv.pdf",
-  // İstersen kendi numaranı ekleyebilirsin (ör: "905551234567")
-  whatsappNumber: "",
 };
 
 export const socialLinks = {
   github: "https://github.com/FerhatSezgin",
-  linkedin: "https://linkedin.com/in/",
+  linkedin: "https://linkedin.com/in/ferhatsezgin0",
 };
 
 export const navLinks = [
@@ -38,57 +39,57 @@ export const services = [
     description:
       "Hızlı açılan, mobil uyumlu ve kolay yönetilen kurumsal siteler; gerekirse arkasında size özel bir yönetim paneli.",
     highlights: [
-      "Modern, responsive ve sade arayüz tasarımı",
+      "Next.js & React ile modern, responsive ve sade arayüz",
       "SEO uyumlu temiz kod ve yüksek Core Web Vitals skoru",
       "İsteğe bağlı özel admin paneli veya içerik yönetimi",
     ],
   },
   {
-    id: "e-ticaret",
+    id: "web-uygulama",
     number: "02",
-    title: "E-ticaret",
+    title: "SaaS & Web Uygulaması",
     description:
-      "Ürünlerinizi kendi sitenizden satmanız için ürün, sipariş ve ödeme yönetimi olan hızlı online mağaza.",
+      "İş süreçlerinize özel çok kiracılı (multi-tenant) paneller, canlı harita takibi ve gerçek zamanlı yönetim sistemleri.",
     highlights: [
-      "Sepet, sipariş takibi ve stok yönetimi",
-      "Güvenli ödeme altyapısı entegrasyonu",
-      "Dönüşüm odaklı mobil alışveriş deneyimi",
+      "Next.js, TypeScript, TanStack Query & Zustand mimarisi",
+      "Socket.IO, Redis Pub/Sub ve BullMQ ile gerçek zamanlı akış",
+      "PostgreSQL & Prisma ORM ile güvenli veritabanı tasarımı",
     ],
   },
   {
-    id: "web-uygulama",
+    id: "mobil-uygulama",
     number: "03",
-    title: "Özel Web Uygulaması",
+    title: "Mobil Uygulama",
     description:
-      "İş süreçlerinize özel geliştirilen SaaS panelleri, CRM, muhasebe ve yönetim sistemleri.",
+      "React Native ve Expo ile tek kod tabanından iOS ve Android uygulamaları; canlı GPS takibi ve saha çözümleri dahil.",
     highlights: [
-      "React & Next.js tabanlı yüksek performanslı arayüzler",
-      "Rol bazlı yetkilendirme ve güvenli API mimarisi",
-      "Veritabanı tasarımı (SQL / NoSQL) ve raporlama",
+      "iOS & Android için yüksek performanslı React Native geliştirme",
+      "Arka plan konum takibi, bildirimler ve çevrimdışı destek",
+      "NativeWind ile modern, akıcı mobil arayüz tasarımı",
+    ],
+  },
+  {
+    id: "masaustu-otomasyon",
+    number: "04",
+    title: "Masaüstü POS & Eklenti",
+    description:
+      "Electron.js tabanlı masaüstü uygulamaları, termal fiş yazıcı entegrasyonu ve özel Chrome eklentileri.",
+    highlights: [
+      "Windows POS sistemleri ve IPC sessiz 80mm termal yazıcı desteği",
+      "Manifest V3 Chrome eklentileri ve canlı veri yakalama",
+      "Platformlar arası senkronize monorepo mimarisi",
     ],
   },
   {
     id: "seo-performans",
-    number: "04",
+    number: "05",
     title: "SEO & Performans",
     description:
-      "Sitenizin Google'da bulunması, hızlı açılması ve gelen ziyaretçinin ne yaptığını görmeniz için teknik çalışma.",
+      "Sitenizin Google'da üst sıralarda görünmesi, hızlı açılması ve dönüşüm odaklı çalışması için teknik optimizasyon.",
     highlights: [
       "Sayfa hızı, görsel ve bundle optimizasyonu",
       "Teknik SEO, meta yapılandırması ve yapısal veriler",
-      "Analytics ve dönüşüm takibi kurulumu",
-    ],
-  },
-  {
-    id: "web-analiz",
-    number: "05",
-    title: "Web Sitesi Analizi",
-    description:
-      "Mevcut sitenizin hız, güvenlik, mobil uyumluluk ve UX eksiklerini öncelik sırasıyla anlatan teknik rapor.",
-    highlights: [
-      "Lighthouse performans ve erişilebilirlik incelemesi",
-      "Mobil deneyim ve tasarım tutarlılığı kontrolü",
-      "Uygulanabilir, önceliklendirilmiş iyileştirme listesi",
+      "Playwright E2E testleri ve Sentry hata izleme",
     ],
   },
   {
@@ -96,11 +97,11 @@ export const services = [
     number: "06",
     title: "Bakım & Sürekli Destek",
     description:
-      "Yayındaki siteleriniz ve uygulamalarınız için düzenli güncelleme, yeni özellik geliştirme ve teknik destek.",
+      "Yayındaki siteleriniz ve uygulamalarınız için düzenli güncelleme, yeni modül geliştirme ve teknik destek.",
     highlights: [
       "Hata giderme ve güvenlik güncellemeleri",
-      "Yeni sayfa ve modül eklemeleri",
-      "Yedekleme, domain ve yayın (deploy) yönetimi",
+      "Vercel, Cloudflare Workers ve CI/CD yayın süreçleri",
+      "Sürekli performans takibi ve yeni özellik ekleme",
     ],
   },
 ];
@@ -108,23 +109,15 @@ export const services = [
 export const featuredProjects = [
   {
     id: "surat-paket",
-    title: "SuratPaket",
-    category: "Kendi ürünüm",
+    title: "SuratPaket — Lojistik & POS Ekosistemi",
+    category: "Kendi ürünüm · Monorepo",
     domain: "suratpaket.com",
     image: "/projects/suratpaket.jpg",
     description:
-      "Yemeksepeti, Trendyol Go ve Migros Yemek siparişlerini anında yakalayan, akıllı atama algoritmasıyla kuryelerle eşleştiren bulut tabanlı kurye operasyon platformu.",
-    technologies: ["React", "Next.js", "Canlı Takip", "SaaS"],
+      "Yemeksepeti, Trendyol Go, Getir ve Migros siparişlerini anında yakalayan; Next.js canlı harita paneli, Electron POS ve NestJS/Redis backend'den oluşan 5 uygulamalı ekosistem.",
+    technologies: ["Next.js 16", "TypeScript", "NestJS", "Socket.IO", "Electron"],
     githubUrl: "https://github.com/FerhatSezgin",
     liveUrl: "https://suratpaket.com/",
-    theme: "dark",
-    mockupTag: "KURYE & TESLİMAT PLATFORMU",
-    mockupTitle: "Teslimat süreçlerinizi tek noktadan yönetin.",
-    mockupMetrics: [
-      { label: "Yakalama", value: "1 sn" },
-      { label: "Tasarruf", value: "%30" },
-      { label: "SLA", value: "99.9%" },
-    ],
   },
   {
     id: "ridvan-hali",
@@ -134,103 +127,102 @@ export const featuredProjects = [
     image: null,
     useLivePreview: true,
     description:
-      "Rıdvan Halı için tasarlanmış, ürün ve hizmetleri modern ve mobil uyumlu bir vitrinle sunan kurumsal web sitesi.",
+      "Rıdvan Halı için tasarlanmış, ürün ve hizmetleri modern, hızlı ve mobil uyumlu bir vitrinle sunan kurumsal web sitesi.",
     technologies: ["HTML / CSS", "JavaScript", "Responsive"],
     githubUrl: "https://github.com/FerhatSezgin/ridvanhali-web-sitesi",
     liveUrl: "https://ferhatsezgin.github.io/ridvanhali-web-sitesi/",
-    theme: "light",
-    mockupTag: "KURUMSAL WEB SİTESİ",
-    mockupTitle: "Rıdvan Halı Kurumsal Vitrin.",
-    mockupMetrics: [
-      { label: "Tasarım", value: "Modern" },
-      { label: "Uyum", value: "Mobil" },
-      { label: "Hız", value: "Yüksek" },
-    ],
   },
   {
-    id: "muhasebe-app",
-    title: "Muhasebe Uygulaması",
-    category: "Kendi ürünüm",
-    domain: "muhasebe.ferhatsezgin.dev",
-    description:
-      "Küçük ve orta ölçekli işletmeler için gelir-gider, cari hesap ve raporlama yönetimi sunan masaüstü/web çözümü.",
-    technologies: ["C#", "SQL Server", "Raporlama"],
-    githubUrl: "https://github.com/FerhatSezgin/muhasebeuygulamasi",
-    liveUrl: null,
-    theme: "slate",
-    mockupTag: "FİNANS & CARİ TAKİP",
-    mockupTitle: "İşletmenizin finansı tek ekranda.",
-    mockupMetrics: [
-      { label: "Aylık Gelir", value: "₺148.500" },
-      { label: "Aktif Cari", value: "64" },
-      { label: "Bekleyen Fatura", value: "5" },
+    id: "suratpaket-mobil",
+    title: "SuratPaket Mobil — Kurye Saha Paneli",
+    category: "Kendi ürünüm · Mobil Uygulama",
+    domain: "suratpaket.com",
+    mobileImages: ["/projects/suratpaket-mobile.jpg"],
+    mobileBadge: "REACT NATIVE · EXPO",
+    mobileHighlights: [
+      "Arka plan canlı GPS takibi & gürültü filtresi",
+      "Anlık sipariş atama ve teslimat bildirimleri",
+      "Web & POS paneliyle gerçek zamanlı senkronizasyon",
     ],
+    description:
+      "Sahadaki kuryeler için React Native ve Expo ile geliştirilen; arka plan GPS takibi, akıllı görev akışı ve anlık bildirim destekli mobil uygulama.",
+    technologies: ["React Native", "Expo", "NativeWind", "Socket.IO"],
+    githubUrl: "https://github.com/FerhatSezgin",
+    liveUrl: "https://suratpaket.com/",
   },
   {
-    id: "iq-test-game",
-    title: "IQ Test Game",
-    category: "Kendi ürünüm",
-    domain: "iqtest.ferhatsezgin.dev",
-    description:
-      "Mantık, örüntü ve hız odaklı aşamalı soru yapısına sahip etkileşimli zeka testi ve skor takip oyunu.",
-    technologies: ["React", "JavaScript", "Game Logic"],
-    githubUrl: "https://github.com/FerhatSezgin/iqtestgame",
-    liveUrl: null,
-    theme: "light",
-    mockupTag: "İNTERAKTİF OYUN",
-    mockupTitle: "Görsel mantık ve hızını test et.",
-    mockupMetrics: [
-      { label: "Seviye", value: "20+" },
-      { label: "Skor", value: "128 IQ" },
-      { label: "Süre", value: "04:12" },
+    id: "rpg-mobile-game",
+    title: "Küllerin Kalesi — Mobil Aksiyon RPG",
+    category: "Kendi ürünüm · Mobil Oyun",
+    domain: "LordFero RPG",
+    mobileImages: [
+      "/projects/rpg-equipment.jpg",
+      "/projects/rpg-dungeon.jpg",
+      "/projects/rpg-skills.jpg",
     ],
+    description:
+      "Zindan ilerleme haritası, ekipman kuşanma/dövme sistemi, boss savaşları ve yükseltilebilir büyü kartı ağacına sahip mobil RPG oyunu.",
+    technologies: ["Unity", "C#", "Game UI", "Mobile RPG"],
+    githubUrl: "https://github.com/FerhatSezgin",
+    liveUrl: null,
   },
 ];
 
 export const stats = [
-  { label: "Yıl Deneyim", value: "2+" },
-  { label: "Tamamlanan Proje", value: "10+" },
-  { label: "Aktif Teknoloji", value: "10+" },
+  { label: "Senkronize App", value: "5+" },
+  { label: "Aktif Proje", value: "10+" },
+  { label: "Bilişim Müh.", value: "Son Sınıf" },
 ];
 
 export const techStack = [
-  "React",
-  "Next.js",
-  "JavaScript",
-  "HTML / CSS",
-  "C#",
-  "SQL Server",
-  "PHP",
-  "Git & GitHub",
-  "Unity",
+  "React 19",
+  "Next.js 16",
+  "TypeScript",
+  "React Native (Expo)",
+  "Tailwind CSS",
+  "Electron.js",
+  "NestJS",
+  "PostgreSQL & Prisma",
+  "Redis & BullMQ",
+  "Socket.IO",
+  "Turborepo",
+  "Chrome Extension (MV3)",
+  "Playwright",
+  "Unity & C#",
 ];
 
 export const experiences = [
   {
     id: 1,
-    company: "Tech Şirketi",
-    position: "Frontend Developer",
+    company: "SuratPaket (Kendi Ürünüm)",
+    position: "Full Stack & Frontend Architect",
     duration: "2024 - Günümüz",
     description:
-      "React ile modern web uygulamaları geliştirme, performans iyileştirme ve ekip içi code review.",
-    technologies: ["React", "JavaScript", "CSS"],
+      "Turborepo & pnpm monorepo üzerinde 5 senkronize uygulama: Next.js 16 canlı harita paneli, Electron 80mm POS, React Native kurye uygulaması, Manifest V3 Chrome eklentisi ve NestJS/PostgreSQL/Redis gerçek zamanlı backend.",
   },
   {
     id: 2,
-    company: "Startup",
-    position: "Junior Full Stack Developer",
-    duration: "2023 - 2024",
+    company: "Freelance & Kişisel Projeler",
+    position: "Frontend & Mobil Geliştirici",
+    duration: "2023 - Günümüz",
     description:
-      "Web panelleri ve API entegrasyonları geliştirme, yeni özelliklerin canlıya alınması.",
-    technologies: ["JavaScript", "C#", "SQL"],
+      "İşletmeler için modern kurumsal web siteleri (Rıdvan Halı vb.), özel arayüzler ve Unity/C# ile mobil RPG oyun geliştirme.",
+  },
+];
+
+export const education = [
+  {
+    id: 1,
+    school: "Kocaeli Üniversitesi",
+    degree: "Bilişim Sistemleri Mühendisliği (Lisans)",
+    duration: "2023 - Günümüz",
+    location: "Kocaeli",
   },
   {
-    id: 3,
-    company: "Freelance",
-    position: "Web Developer",
-    duration: "2022 - 2023",
-    description:
-      "İşletmeler için kurumsal web siteleri, özel arayüzler ve bakım çalışmaları.",
-    technologies: ["HTML", "CSS", "JavaScript", "PHP"],
+    id: 2,
+    school: "Akdeniz Üniversitesi",
+    degree: "İç Mimarlık (Lisans)",
+    duration: "2019 - 2023",
+    location: "Antalya",
   },
 ];
