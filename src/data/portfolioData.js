@@ -27,6 +27,7 @@ export const navLinks = [
   { name: "Ana Sayfa", href: "#home" },
   { name: "Hizmetler", href: "#services" },
   { name: "Portfolyo", href: "#projects" },
+  { name: "Blog", href: "#blog" },
   { name: "Hakkımda", href: "#about" },
   { name: "İletişim", href: "#contact" },
 ];
