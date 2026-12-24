@@ -1,179 +1,144 @@
-import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaDownload } from 'react-icons/fa';
-import { HiArrowDown } from 'react-icons/hi';
-import { personalInfo, socialLinks } from '../data/portfolioData';
+import { FaArrowRight } from 'react-icons/fa';
+import { personalInfo, featuredProjects } from '../data/portfolioData';
 import './Hero.css';
 
-const roles = [
-  "Full Stack Developer",
-  "React Enthusiast",
-  "Problem Solver",
-  "Open Source Contributor",
-];
-
 const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentRole = roles[roleIndex];
-    const timeout = setTimeout(() => {
-      if (!isDeleting) {
-        if (displayedText.length < currentRole.length) {
-          setDisplayedText(currentRole.substring(0, displayedText.length + 1));
-        } else {
-          setTimeout(() => setIsDeleting(true), 2000);
-        }
-      } else {
-        if (displayedText.length > 0) {
-          setDisplayedText(displayedText.substring(0, displayedText.length - 1));
-        } else {
-          setIsDeleting(false);
-          setRoleIndex((prev) => (prev + 1) % roles.length);
-        }
-      }
-    }, isDeleting ? 50 : 100);
-
-    return () => clearTimeout(timeout);
-  }, [displayedText, isDeleting, roleIndex]);
-
-  const scrollToAbout = () => {
-    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section id="home" className="hero">
-      {/* Background Elements */}
-      <div className="hero-bg">
-        <div className="gradient-orb orb-1"></div>
-        <div className="gradient-orb orb-2"></div>
-        <div className="gradient-orb orb-3"></div>
-        <div className="grid-pattern"></div>
-      </div>
-
-      <div className="hero-container">
-        <motion.div
-          className="hero-content"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <motion.p
-            className="hero-greeting"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            Merhaba, ben
-          </motion.p>
-
-          <motion.h1
-            className="hero-name"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-          >
-            {personalInfo.name}
-          </motion.h1>
-
+      <div className="container">
+        <div className="hero-grid">
           <motion.div
-            className="hero-role"
-            initial={{ opacity: 0, y: 20 }}
+            className="hero-content"
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="role-prefix">&#123; </span>
-            <span className="role-text">{displayedText}</span>
-            <span className="cursor">|</span>
-            <span className="role-prefix"> &#125;</span>
-          </motion.div>
+            <span className="hero-eyebrow">{personalInfo.eyebrow}</span>
 
-          <motion.p
-            className="hero-description"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-          >
-            {personalInfo.subtitle}
-          </motion.p>
+            <h1 className="hero-headline">
+              <span className="hero-headline-dark">{personalInfo.headlineMain}</span>{' '}
+              <span className="hero-headline-muted">{personalInfo.headlineMuted}</span>
+            </h1>
 
-          <motion.div
-            className="hero-buttons"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-          >
-            <a href="#contact" className="btn btn-primary">
-              İletişime Geç
-            </a>
-            <a href={personalInfo.resumeUrl} download="Ferhat_Sezgin_CV.pdf" className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-              <FaDownload /> CV İndir
-            </a>
+            <div className="hero-actions">
+              <a href="#contact" className="btn-pill btn-pill-dark">
+                <span>İletişime Geç</span>
+                <FaArrowRight className="btn-arrow" />
+              </a>
+              <a href="#projects" className="btn-underline">
+                Projeleri Gör
+              </a>
+            </div>
           </motion.div>
 
           <motion.div
-            className="hero-socials"
-            initial={{ opacity: 0, y: 20 }}
+            className="hero-visual"
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
+            transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            aria-hidden="true"
           >
-            <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="social-link">
-              <FaGithub />
-            </a>
-            <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="social-link">
-              <FaLinkedin />
-            </a>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="hero-visual"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-        >
-          <div className="code-window">
-            <div className="window-header">
-              <div className="window-dots">
-                <span className="dot red"></span>
-                <span className="dot yellow"></span>
-                <span className="dot green"></span>
+            {/* Back Browser Window (Dark SaaS Preview) */}
+            <div className="browser-window browser-window-back">
+              <div className="browser-bar">
+                <div className="browser-dots">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="browser-url">muhasebe.ferhatsezgin.dev</div>
               </div>
-              <span className="window-title">developer.js</span>
+              <div className="browser-body browser-body-dark">
+                <div className="mini-nav">
+                  <span className="mini-logo">FS Panel</span>
+                  <div className="mini-nav-links">
+                    <span />
+                    <span />
+                    <span className="mini-cta-pill" />
+                  </div>
+                </div>
+                <div className="mini-hero-dark">
+                  <span className="mini-badge">Finans &amp; Cari Takip</span>
+                  <div className="mini-title-dark">İşletmenizin finansı tek ekranda.</div>
+                  <div className="mini-stats-row">
+                    <div className="mini-stat-box">
+                      <span>Gelir</span>
+                      <strong>₺148K</strong>
+                    </div>
+                    <div className="mini-stat-box">
+                      <span>Cari</span>
+                      <strong>64</strong>
+                    </div>
+                    <div className="mini-stat-box">
+                      <span>Skor</span>
+                      <strong>99%</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div className="window-content">
-              <pre>
-                <code>
-                  <span className="code-keyword">const</span>{" "}
-                  <span className="code-variable">developer</span> = {"{"}
-                  {"\n"}  <span className="code-property">name</span>:{" "}
-                  <span className="code-string">"{personalInfo.name}"</span>,
-                  {"\n"}  <span className="code-property">skills</span>:{" "}
-                  <span className="code-array">["React", "Node.js", "TypeScript"]</span>,
-                  {"\n"}  <span className="code-property">passion</span>:{" "}
-                  <span className="code-string">"Building amazing apps"</span>,
-                  {"\n"}  <span className="code-property">available</span>:{" "}
-                  <span className="code-boolean">true</span>
-                  {"\n"}{"}"};
-                </code>
-              </pre>
+
+            {/* Front Browser Window (Clean Light Showcase Preview) */}
+            <div className="browser-window browser-window-front">
+              <div className="browser-bar">
+                <div className="browser-dots">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="browser-url">ferhatsezgin.dev</div>
+              </div>
+              <div className="browser-body browser-body-light">
+                <div className="mini-showcase-banner">
+                  <span className="mini-showcase-kicker">MODERN WEB &amp; UYGULAMA</span>
+                  <div className="mini-showcase-heading">
+                    Hızlı, sade ve dönüşüm odaklı arayüzler
+                  </div>
+                  <div className="mini-showcase-metrics">
+                    <div>
+                      <strong>10+</strong>
+                      <span>Proje</span>
+                    </div>
+                    <div>
+                      <strong>99</strong>
+                      <span>Performans</span>
+                    </div>
+                    <div>
+                      <strong>2+ Yıl</strong>
+                      <span>Deneyim</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
+          </motion.div>
+        </div>
+
+        {/* Bottom Project Strip */}
+        <motion.div
+          className="hero-strip"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.28 }}
+        >
+          <span className="hero-strip-label">PROJELER</span>
+          <div className="hero-strip-chips">
+            {featuredProjects.map((project) => (
+              <a
+                key={project.id}
+                href="#projects"
+                className="project-chip"
+              >
+                {project.title}
+              </a>
+            ))}
+            <a href="#projects" className="project-chip project-chip-muted">
+              GitHub Repoları →
+            </a>
           </div>
         </motion.div>
       </div>
-
-      <motion.button
-        className="scroll-indicator"
-        onClick={scrollToAbout}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        whileHover={{ scale: 1.1 }}
-      >
-        <HiArrowDown className="scroll-arrow" />
-      </motion.button>
     </section>
   );
 };

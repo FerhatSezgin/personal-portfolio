@@ -1,118 +1,101 @@
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { FaCode, FaRocket, FaUsers, FaStar, FaMapMarkerAlt, FaEnvelope, FaBriefcase, FaReact, FaNodeJs } from 'react-icons/fa';
-import { personalInfo, stats } from '../data/portfolioData';
+import { FaDownload, FaMapMarkerAlt } from 'react-icons/fa';
+import { personalInfo, stats, techStack, experiences } from '../data/portfolioData';
 import './About.css';
 
-const iconMap = {
-  0: FaCode,
-  1: FaRocket,
-  2: FaUsers,
-  3: FaStar,
-};
-
 const About = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section id="about" className="about section">
-      <div className="container" ref={ref}>
-        <motion.div
-          className="section-title"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <h2>Hakkımda</h2>
-          <p>Kim olduğumu ve neler yaptığımı öğrenin</p>
-        </motion.div>
+    <section id="about" className="section section-bordered about-section">
+      <div className="container">
+        <div className="section-header-row">
+          <div>
+            <span className="section-eyebrow">HAKKIMDA</span>
+            <h2 className="section-heading">Kısaca Ben</h2>
+          </div>
+          {personalInfo.resumeUrl && (
+            <a
+              href={personalInfo.resumeUrl}
+              download
+              className="section-link"
+            >
+              <FaDownload />
+              <span>CV İndir</span>
+            </a>
+          )}
+        </div>
 
-        <div className="about-content">
+        <div className="about-layout">
           <motion.div
-            className="about-image-container"
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            className="about-profile-col"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.45 }}
           >
-            <div className="about-image">
-              {personalInfo.avatar ? (
-                <img src={personalInfo.avatar} alt={personalInfo.name} className="profile-photo" />
-              ) : (
-                <div className="image-placeholder">
-                  <FaCode className="placeholder-icon" />
+            <div className="about-avatar-card">
+              <img
+                src={personalInfo.avatar}
+                alt={personalInfo.name}
+                className="about-avatar-img"
+              />
+              <div className="about-avatar-caption">
+                <strong>{personalInfo.name}</strong>
+                <span>
+                  <FaMapMarkerAlt /> {personalInfo.location}
+                </span>
+              </div>
+            </div>
+
+            <div className="about-stats-grid">
+              {stats.map((stat) => (
+                <div key={stat.label} className="about-stat-item">
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
                 </div>
-              )}
-              <div className="image-border"></div>
-              <div className="floating-badge badge-1">
-                <FaReact className="badge-icon" /> React
-              </div>
-              <div className="floating-badge badge-2">
-                <FaNodeJs className="badge-icon" /> Node.js
-              </div>
+              ))}
             </div>
           </motion.div>
 
           <motion.div
-            className="about-text"
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            className="about-details-col"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.45, delay: 0.08 }}
           >
-            <h3>
-              Yazılım tutkunu bir <span className="gradient-text">geliştirici</span>
-            </h3>
-            <p>{personalInfo.bio}</p>
-            <p>
-              Modern web teknolojilerini kullanarak etkileyici ve kullanıcı dostu 
-              uygulamalar geliştiriyorum. Her projede en iyi uygulamaları takip 
-              ederek temiz ve sürdürülebilir kod yazmaya özen gösteriyorum.
-            </p>
+            <p className="about-lead">{personalInfo.bio}</p>
 
-            <div className="about-highlights">
-              <div className="highlight-item">
-                <FaMapMarkerAlt className="highlight-icon" />
-                <span>{personalInfo.location}</span>
+            <div className="about-block">
+              <span className="about-sub-label">KULLANDIĞIM TEKNOLOJİLER</span>
+              <div className="tech-pill-list">
+                {techStack.map((tech) => (
+                  <span key={tech} className="tech-pill">
+                    {tech}
+                  </span>
+                ))}
               </div>
-              <div className="highlight-item">
-                <FaEnvelope className="highlight-icon" />
-                <span>{personalInfo.email}</span>
-              </div>
-              <div className="highlight-item">
-                <FaBriefcase className="highlight-icon" />
-                <span>Freelance için uygun</span>
+            </div>
+
+            <div className="about-block">
+              <span className="about-sub-label">DENEYİM</span>
+              <div className="experience-list">
+                {experiences.map((exp) => (
+                  <div key={exp.id} className="experience-row">
+                    <div className="experience-meta">
+                      <span className="experience-duration">{exp.duration}</span>
+                    </div>
+                    <div className="experience-body">
+                      <h3 className="experience-role">
+                        {exp.position} <span className="experience-company">· {exp.company}</span>
+                      </h3>
+                      <p className="experience-desc">{exp.description}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </motion.div>
         </div>
-
-        <motion.div
-          className="stats-grid"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.5 }}
-        >
-          {stats.map((stat, index) => {
-            const Icon = iconMap[index] || FaStar;
-            return (
-              <motion.div
-                key={stat.label}
-                className="stat-card"
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
-                whileHover={{ scale: 1.05 }}
-              >
-                <div className="stat-icon">
-                  <Icon />
-                </div>
-                <div className="stat-value">{stat.value}</div>
-                <div className="stat-label">{stat.label}</div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
       </div>
     </section>
   );

@@ -1,26 +1,52 @@
+import { FaEnvelope, FaWhatsapp } from 'react-icons/fa';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
+import Services from './components/Services';
 import Projects from './components/Projects';
-import Experience from './components/Experience';
+import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import { personalInfo } from './data/portfolioData';
 import './index.css';
+import './App.css';
 
 function App() {
+  const whatsappHref = personalInfo.whatsappNumber
+    ? `https://wa.me/${personalInfo.whatsappNumber}`
+    : '#contact';
+
   return (
     <div className="app">
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Skills />
+        <Services />
         <Projects />
-        <Experience />
+        <About />
         <Contact />
       </main>
       <Footer />
+
+      <div className="floating-actions" aria-label="Hızlı iletişim">
+        <a
+          href={`mailto:${personalInfo.email}`}
+          className="floating-btn floating-btn-dark"
+          aria-label="E-posta gönder"
+          title="E-posta gönder"
+        >
+          <FaEnvelope />
+        </a>
+        <a
+          href={whatsappHref}
+          target={personalInfo.whatsappNumber ? '_blank' : undefined}
+          rel={personalInfo.whatsappNumber ? 'noopener noreferrer' : undefined}
+          className="floating-btn floating-btn-whatsapp"
+          aria-label="Hızlı iletişim"
+          title={personalInfo.whatsappNumber ? 'WhatsApp ile yaz' : 'İletişim formuna git'}
+        >
+          <FaWhatsapp />
+        </a>
+      </div>
     </div>
   );
 }

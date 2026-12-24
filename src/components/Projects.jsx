@@ -1,145 +1,142 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaFolder, FaStar, FaCodeBranch } from 'react-icons/fa';
-import { socialLinks } from '../data/portfolioData';
+import { motion } from 'framer-motion';
+import { FaArrowRight, FaGithub, FaStar, FaCodeBranch, FaExternalLinkAlt } from 'react-icons/fa';
+import { featuredProjects, socialLinks } from '../data/portfolioData';
 import useGithubRepos from '../hooks/useGithubRepos';
 import './Projects.css';
 
-// GitHub username'i socialLinks'ten çıkar
-const getGithubUsername = () => {
-  try {
-    const url = new URL(socialLinks.github);
-    return url.pathname.split('/').filter(Boolean)[0];
-  } catch {
-    return 'FerhatSezgin'; // fallback
-  }
-};
-
 const Projects = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const username = getGithubUsername();
-  const { repos, loading, error } = useGithubRepos(username);
+  const { repos, loading } = useGithubRepos('FerhatSezgin');
 
   return (
-    <section id="projects" className="projects section">
-      <div className="container" ref={ref}>
-        <motion.div
-          className="section-title"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <h2>Projelerim</h2>
-          <p>GitHub'daki açık kaynak projelerim</p>
-        </motion.div>
-
-        {loading && (
-          <div className="projects-loading">
-            <div className="loading-spinner"></div>
-            <p>Projeler yükleniyor...</p>
+    <section id="projects" className="section section-bordered projects-section">
+      <div className="container">
+        <div className="section-header-row">
+          <div>
+            <span className="section-eyebrow">PORTFOLYO</span>
+            <h2 className="section-heading">Projeler</h2>
           </div>
-        )}
-
-        {error && (
-          <div className="projects-error">
-            <p>⚠️ Projeler yüklenirken hata oluştu</p>
-            <span>{error}</span>
-          </div>
-        )}
-
-        {!loading && !error && repos.length === 0 && (
-          <div className="projects-empty">
-            <p>Henüz proje bulunamadı</p>
-          </div>
-        )}
-
-        <div className="projects-grid">
-          {repos.map((project, index) => (
-            <motion.div
-              key={project.id}
-              className={`project-card ${project.featured ? 'featured' : ''}`}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -10 }}
-            >
-              <div className="project-image">
-                <div className="image-placeholder">
-                  <FaFolder className="placeholder-icon" />
-                </div>
-                <div className="project-overlay">
-                  <div className="overlay-links">
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="overlay-link"
-                        aria-label="GitHub"
-                      >
-                        <FaGithub />
-                      </a>
-                    )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="overlay-link"
-                        aria-label="Live Demo"
-                      >
-                        <FaExternalLinkAlt />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              <div className="project-content">
-                <div className="project-header">
-                  <h3 className="project-title">{project.title}</h3>
-                  <div className="project-stats">
-                    {project.stars > 0 && (
-                      <span className="stat">
-                        <FaStar /> {project.stars}
-                      </span>
-                    )}
-                    {project.forks > 0 && (
-                      <span className="stat">
-                        <FaCodeBranch /> {project.forks}
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <p className="project-description">{project.description}</p>
-                <div className="project-tech">
-                  {project.technologies.map((tech) => (
-                    <span key={tech} className="tech-tag">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.div
-          className="projects-cta"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.6 }}
-        >
           <a
             href={socialLinks.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-secondary"
+            className="section-link"
           >
-            <FaGithub /> Tüm Projeleri Gör
+            <span>Tüm projeler</span>
+            <FaArrowRight />
           </a>
-        </motion.div>
+        </div>
+
+        {/* 2-Column Featured Visual Showcase */}
+        <div className="featured-projects-grid">
+          {featuredProjects.map((project, index) => {
+            const href = project.liveUrl || project.githubUrl;
+            return (
+              <motion.a
+                key={project.id}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-showcase-card"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+              >
+                <div className={`project-preview-frame preview-theme-${project.theme}`}>
+                  <div className="preview-topbar">
+                    <div className="preview-dots">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <span className="preview-domain">{project.domain}</span>
+                  </div>
+
+                  <div className="preview-canvas">
+                    <span className="preview-kicker">{project.mockupTag}</span>
+                    <div className="preview-headline">{project.mockupTitle}</div>
+                    <div className="preview-metrics">
+                      {project.mockupMetrics.map((metric) => (
+                        <div key={metric.label} className="preview-metric-pill">
+                          <strong>{metric.value}</strong>
+                          <span>{metric.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="project-card-meta">
+                  <span className="project-category">{project.category}</span>
+                  <h3 className="project-card-title">
+                    <span>{project.title}</span>
+                    <FaArrowRight className="project-title-arrow" />
+                  </h3>
+                  <p className="project-card-desc">{project.description}</p>
+                  <div className="project-card-tags">
+                    {project.technologies.map((tech) => (
+                      <span key={tech} className="project-tech-tag">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.a>
+            );
+          })}
+        </div>
+
+        {/* Live GitHub Repositories Strip */}
+        {!loading && repos.length > 0 && (
+          <div className="github-repos-block">
+            <div className="github-repos-header">
+              <div>
+                <span className="section-eyebrow">AÇIK KAYNAK</span>
+                <h3 className="github-repos-title">GitHub Repoları</h3>
+              </div>
+              <a
+                href={socialLinks.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="github-profile-link"
+              >
+                <FaGithub />
+                <span>@FerhatSezgin</span>
+              </a>
+            </div>
+
+            <div className="github-repos-grid">
+              {repos.slice(0, 6).map((repo) => (
+                <a
+                  key={repo.id}
+                  href={repo.liveUrl || repo.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="github-repo-card"
+                >
+                  <div className="github-repo-top">
+                    <span className="github-repo-name">{repo.title}</span>
+                    <FaExternalLinkAlt className="github-repo-ext" />
+                  </div>
+                  <p className="github-repo-desc">{repo.description}</p>
+                  <div className="github-repo-footer">
+                    {repo.technologies[0] && (
+                      <span className="github-repo-lang">{repo.technologies[0]}</span>
+                    )}
+                    <div className="github-repo-stats">
+                      <span>
+                        <FaStar /> {repo.stars}
+                      </span>
+                      <span>
+                        <FaCodeBranch /> {repo.forks}
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

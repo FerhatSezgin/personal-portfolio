@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { FaPaperPlane, FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { motion } from 'framer-motion';
+import { FaArrowRight, FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin } from 'react-icons/fa';
 import emailjs from '@emailjs/browser';
 import { personalInfo, socialLinks } from '../data/portfolioData';
 import './Contact.css';
@@ -11,9 +11,7 @@ const EMAILJS_TEMPLATE_ID = 'template_qg9udeu';
 const EMAILJS_PUBLIC_KEY = 'RdKYEu7kvH0tafQwq';
 
 const Contact = () => {
-  const ref = useRef(null);
   const formRef = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -24,10 +22,10 @@ const Contact = () => {
   const [error, setError] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -36,7 +34,6 @@ const Contact = () => {
     setError(false);
 
     try {
-      // EmailJS ile e-posta gönder
       await emailjs.sendForm(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
@@ -57,80 +54,76 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="contact section">
-      <div className="contact-bg">
-        <div className="bg-gradient"></div>
-      </div>
-      
-      <div className="container" ref={ref}>
-        <motion.div
-          className="section-title"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <h2>İletişim</h2>
-          <p>Bir projeniz mi var? Hadi konuşalım!</p>
-        </motion.div>
-
-        <div className="contact-content">
+    <section id="contact" className="section section-bordered contact-section">
+      <div className="container">
+        <div className="contact-layout">
           <motion.div
-            className="contact-info"
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            className="contact-info-col"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.45 }}
           >
-            <h3>Bana Ulaşın</h3>
-            <p>
-              Her türlü proje, iş birliği veya sadece sohbet için benimle 
-              iletişime geçebilirsiniz. En kısa sürede size dönüş yapacağım.
+            <span className="section-eyebrow">İLETİŞİM</span>
+            <h2 className="section-heading contact-heading">
+              Bir projeniz mi var? Konuşalım.
+            </h2>
+            <p className="contact-intro">
+              Web sitesi, özel uygulama veya iş birliği için formu doldurabilir ya da
+              doğrudan e-posta gönderebilirsiniz. En kısa sürede dönüş yapıyorum.
             </p>
 
-            <div className="info-items">
-              <div className="info-item">
-                <div className="info-icon">
-                  <FaEnvelope />
+            <div className="contact-details-list">
+              <a href={`mailto:${personalInfo.email}`} className="contact-detail-row">
+                <FaEnvelope className="contact-detail-icon" />
+                <div>
+                  <span className="contact-detail-label">E-posta</span>
+                  <strong className="contact-detail-value">{personalInfo.email}</strong>
                 </div>
-                <div className="info-text">
-                  <span className="info-label">E-posta</span>
-                  <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
-                </div>
-              </div>
+              </a>
 
-              <div className="info-item">
-                <div className="info-icon">
-                  <FaMapMarkerAlt />
-                </div>
-                <div className="info-text">
-                  <span className="info-label">Konum</span>
-                  <span>{personalInfo.location}</span>
+              <div className="contact-detail-row">
+                <FaMapMarkerAlt className="contact-detail-icon" />
+                <div>
+                  <span className="contact-detail-label">Konum</span>
+                  <strong className="contact-detail-value">{personalInfo.location}</strong>
                 </div>
               </div>
             </div>
 
-            <div className="contact-socials">
-              <span className="social-label">Sosyal Medya</span>
-              <div className="social-links">
-                <a href={socialLinks.github} target="_blank" rel="noopener noreferrer">
-                  <FaGithub />
-                </a>
-                <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer">
-                  <FaLinkedin />
-                </a>
-              </div>
+            <div className="contact-social-row">
+              <a
+                href={socialLinks.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-social-pill"
+              >
+                <FaGithub />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-social-pill"
+              >
+                <FaLinkedin />
+                <span>LinkedIn</span>
+              </a>
             </div>
           </motion.div>
 
           <motion.form
             ref={formRef}
-            className="contact-form"
+            className="contact-form-card"
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.45, delay: 0.08 }}
           >
-            <div className="form-group">
-              <label htmlFor="name">İsim</label>
+            <div className="form-field">
+              <label htmlFor="name">Ad Soyad</label>
               <input
                 type="text"
                 id="name"
@@ -142,7 +135,7 @@ const Contact = () => {
               />
             </div>
 
-            <div className="form-group">
+            <div className="form-field">
               <label htmlFor="email">E-posta</label>
               <input
                 type="email"
@@ -155,38 +148,37 @@ const Contact = () => {
               />
             </div>
 
-            <div className="form-group">
-              <label htmlFor="message">Mesaj</label>
+            <div className="form-field">
+              <label htmlFor="message">Proje veya Mesajınız</label>
               <textarea
                 id="message"
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Mesajınızı yazın..."
+                placeholder="Kısaca projenizden veya ihtiyacınızdan bahsedin..."
                 rows="5"
                 required
               />
             </div>
 
-            <motion.button
+            <button
               type="submit"
-              className={`btn btn-primary submit-btn ${error ? 'error' : ''}`}
+              className={`btn-pill btn-pill-dark contact-submit-btn ${submitted ? 'is-success' : ''} ${error ? 'is-error' : ''}`}
               disabled={isSubmitting}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
             >
               {isSubmitting ? (
-                <span className="loading">Gönderiliyor...</span>
+                <span>Gönderiliyor...</span>
               ) : submitted ? (
-                <span className="success">✓ Gönderildi!</span>
+                <span>✓ Mesajınız Gönderildi</span>
               ) : error ? (
-                <span className="error-text">✕ Hata oluştu</span>
+                <span>✕ Gönderilemedi, tekrar deneyin</span>
               ) : (
                 <>
-                  <FaPaperPlane /> Mesaj Gönder
+                  <span>Mesaj Gönder</span>
+                  <FaArrowRight />
                 </>
               )}
-            </motion.button>
+            </button>
           </motion.form>
         </div>
       </div>

@@ -1,17 +1,20 @@
-// Portfolio Data - Buraya kendi bilgilerinizi ekleyebilirsiniz
-// Placeholder veriler şu an için kullanılıyor
+// Portfolio Data - Tüm içerikleri buradan kolayca güncelleyebilirsiniz
 
 export const personalInfo = {
   name: "Ferhat Sezgin",
+  initials: "FS",
+  eyebrow: "YAZILIM GELİŞTİRİCİ · İSTANBUL",
+  headlineMain: "Kendi ürünlerimi geliştiriyor,",
+  headlineMuted: "işletmeler için web sitesi ve uygulama yapıyorum.",
   title: "Full Stack Developer",
-  subtitle: "Frontend Developer | React Enthusiast | Open Source Contributor",
-  bio: `Merhaba! Ben tutkulu bir yazılım geliştiriciyim. Modern web teknolojileri ile 
-        kullanıcı dostu ve performanslı uygulamalar geliştirmeyi seviyorum. 
-        Sürekli öğrenmeye ve kendimi geliştirmeye devam ediyorum.`,
+  subtitle: "React, Next.js ve modern web teknolojileriyle hızlı, sade ve sonuç odaklı dijital ürünler.",
+  bio: `Merhaba! Ben Ferhat Sezgin. Modern web teknolojileri ile hızlı açılan, kullanıcı dostu ve sürdürülebilir web siteleri ile özel yazılımlar geliştiriyorum. Hem kendi ürünlerimi üretiyor hem de işletmelerin dijital süreçlerini kolaylaştıran çözümler sunuyorum.`,
   email: "ferhatsezgin07@gmail.com",
   location: "İstanbul, Türkiye",
-  avatar: "/profil.jpeg", // Profil resmi
-  resumeUrl: "/Ferhat_Sezgin_cv.pdf", // CV linki
+  avatar: "/profil.jpeg",
+  resumeUrl: "/Ferhat_Sezgin_cv.pdf",
+  // İstersen kendi numaranı ekleyebilirsin (ör: "905551234567")
+  whatsappNumber: "",
 };
 
 export const socialLinks = {
@@ -19,77 +22,184 @@ export const socialLinks = {
   linkedin: "https://linkedin.com/in/",
 };
 
+export const navLinks = [
+  { name: "Ana Sayfa", href: "#home" },
+  { name: "Hizmetler", href: "#services" },
+  { name: "Portfolyo", href: "#projects" },
+  { name: "Hakkımda", href: "#about" },
+  { name: "İletişim", href: "#contact" },
+];
+
+export const services = [
+  {
+    id: "web-sitesi",
+    number: "01",
+    title: "Web Sitesi",
+    description:
+      "Hızlı açılan, mobil uyumlu ve kolay yönetilen kurumsal siteler; gerekirse arkasında size özel bir yönetim paneli.",
+    highlights: [
+      "Modern, responsive ve sade arayüz tasarımı",
+      "SEO uyumlu temiz kod ve yüksek Core Web Vitals skoru",
+      "İsteğe bağlı özel admin paneli veya içerik yönetimi",
+    ],
+  },
+  {
+    id: "e-ticaret",
+    number: "02",
+    title: "E-ticaret",
+    description:
+      "Ürünlerinizi kendi sitenizden satmanız için ürün, sipariş ve ödeme yönetimi olan hızlı online mağaza.",
+    highlights: [
+      "Sepet, sipariş takibi ve stok yönetimi",
+      "Güvenli ödeme altyapısı entegrasyonu",
+      "Dönüşüm odaklı mobil alışveriş deneyimi",
+    ],
+  },
+  {
+    id: "web-uygulama",
+    number: "03",
+    title: "Özel Web Uygulaması",
+    description:
+      "İş süreçlerinize özel geliştirilen SaaS panelleri, CRM, muhasebe ve yönetim sistemleri.",
+    highlights: [
+      "React & Next.js tabanlı yüksek performanslı arayüzler",
+      "Rol bazlı yetkilendirme ve güvenli API mimarisi",
+      "Veritabanı tasarımı (SQL / NoSQL) ve raporlama",
+    ],
+  },
+  {
+    id: "seo-performans",
+    number: "04",
+    title: "SEO & Performans",
+    description:
+      "Sitenizin Google'da bulunması, hızlı açılması ve gelen ziyaretçinin ne yaptığını görmeniz için teknik çalışma.",
+    highlights: [
+      "Sayfa hızı, görsel ve bundle optimizasyonu",
+      "Teknik SEO, meta yapılandırması ve yapısal veriler",
+      "Analytics ve dönüşüm takibi kurulumu",
+    ],
+  },
+  {
+    id: "web-analiz",
+    number: "05",
+    title: "Web Sitesi Analizi",
+    description:
+      "Mevcut sitenizin hız, güvenlik, mobil uyumluluk ve UX eksiklerini öncelik sırasıyla anlatan teknik rapor.",
+    highlights: [
+      "Lighthouse performans ve erişilebilirlik incelemesi",
+      "Mobil deneyim ve tasarım tutarlılığı kontrolü",
+      "Uygulanabilir, önceliklendirilmiş iyileştirme listesi",
+    ],
+  },
+  {
+    id: "bakim-destek",
+    number: "06",
+    title: "Bakım & Sürekli Destek",
+    description:
+      "Yayındaki siteleriniz ve uygulamalarınız için düzenli güncelleme, yeni özellik geliştirme ve teknik destek.",
+    highlights: [
+      "Hata giderme ve güvenlik güncellemeleri",
+      "Yeni sayfa ve modül eklemeleri",
+      "Yedekleme, domain ve yayın (deploy) yönetimi",
+    ],
+  },
+];
+
+export const featuredProjects = [
+  {
+    id: "muhasebe-app",
+    title: "Muhasebe Uygulaması",
+    category: "Kendi ürünüm",
+    domain: "muhasebe.ferhatsezgin.dev",
+    description:
+      "Küçük ve orta ölçekli işletmeler için gelir-gider, cari hesap ve raporlama yönetimi sunan masaüstü/web çözümü.",
+    technologies: ["C#", "SQL Server", "Raporlama"],
+    githubUrl: "https://github.com/FerhatSezgin/muhasebeuygulamasi",
+    liveUrl: null,
+    theme: "dark",
+    mockupTag: "FİNANS & CARİ TAKİP",
+    mockupTitle: "İşletmenizin finansı tek ekranda.",
+    mockupMetrics: [
+      { label: "Aylık Gelir", value: "₺148.500" },
+      { label: "Aktif Cari", value: "64" },
+      { label: "Bekleyen Fatura", value: "5" },
+    ],
+  },
+  {
+    id: "iq-test-game",
+    title: "IQ Test Game",
+    category: "Kendi ürünüm",
+    domain: "iqtest.ferhatsezgin.dev",
+    description:
+      "Mantık, örüntü ve hız odaklı aşamalı soru yapısına sahip etkileşimli zeka testi ve skor takip oyunu.",
+    technologies: ["React", "JavaScript", "Game Logic"],
+    githubUrl: "https://github.com/FerhatSezgin/iqtestgame",
+    liveUrl: null,
+    theme: "light",
+    mockupTag: "İNTERAKTİF OYUN",
+    mockupTitle: "Görsel mantık ve hızını test et.",
+    mockupMetrics: [
+      { label: "Seviye", value: "20+" },
+      { label: "Skor", value: "128 IQ" },
+      { label: "Süre", value: "04:12" },
+    ],
+  },
+  {
+    id: "e-ticaret",
+    title: "E-Ticaret Platformu",
+    category: "Web uygulaması",
+    domain: "shop.example.com",
+    description:
+      "Ürün filtreleme, sepet yönetimi ve ödeme akışına sahip modern, mobil öncelikli e-ticaret arayüzü.",
+    technologies: ["React", "Node.js", "MongoDB"],
+    githubUrl: "https://github.com/FerhatSezgin",
+    liveUrl: null,
+    theme: "slate",
+    mockupTag: "ONLINE MAĞAZA",
+    mockupTitle: "Hızlı ve sade alışveriş deneyimi.",
+    mockupMetrics: [
+      { label: "Sipariş", value: "1.2K+" },
+      { label: "Dönüşüm", value: "%4.2" },
+      { label: "Hız", value: "99/100" },
+    ],
+  },
+  {
+    id: "task-manager",
+    title: "Task Management App",
+    category: "Web uygulaması",
+    domain: "tasks.example.com",
+    description:
+      "Ekipler için sürükle-bırak destekli Kanban panosu, gerçek zamanlı görev takibi ve proje özetleri.",
+    technologies: ["React", "Next.js", "Firebase"],
+    githubUrl: "https://github.com/FerhatSezgin",
+    liveUrl: null,
+    theme: "dark-blue",
+    mockupTag: "PROJE YÖNETİMİ",
+    mockupTitle: "Ekip görevlerini zahmetsizce planla.",
+    mockupMetrics: [
+      { label: "Tamamlanan", value: "86%" },
+      { label: "Aktif Sprint", value: "4" },
+      { label: "Ekip", value: "12" },
+    ],
+  },
+];
+
 export const stats = [
   { label: "Yıl Deneyim", value: "2+" },
   { label: "Tamamlanan Proje", value: "10+" },
-  { label: "Mutlu Müşteri", value: "10+" },
+  { label: "Aktif Teknoloji", value: "10+" },
 ];
 
-export const skills = {
-  frontend: [
-    { name: "React", level: 85 },
-    { name: "Next.js", level: 60 },
-    { name: "JavaScript", level: 80 },
-    { name: "HTML/CSS", level: 90 },
-  ],
-  backend: [
-    { name: "C#", level: 75 },
-    { name: "SQL", level: 70 },
-    { name: "PHP", level: 65 },
-  ],
-  tools: [
-    { name: "Git & GitHub", level: 80 },
-    { name: "VS Code", level: 90 },
-    { name: "SQL Server", level: 70 },
-    { name: "Unity", level: 65 },
-  ],
-};
-
-export const projects = [
-  {
-    id: 1,
-    title: "E-Ticaret Platformu",
-    description:
-      "Modern ve responsive bir e-ticaret web sitesi. React, Node.js ve MongoDB kullanılarak geliştirildi.",
-    image: null,
-    technologies: ["React", "Node.js", "MongoDB", "Stripe"],
-    githubUrl: "https://github.com/",
-    liveUrl: "https://example.com/",
-    featured: true,
-  },
-  {
-    id: 2,
-    title: "Task Management App",
-    description:
-      "Drag & drop özellikli, gerçek zamanlı task yönetim uygulaması.",
-    image: null,
-    technologies: ["React", "Firebase", "Material UI"],
-    githubUrl: "https://github.com/",
-    liveUrl: "https://example.com/",
-    featured: true,
-  },
-  {
-    id: 3,
-    title: "Weather Dashboard",
-    description:
-      "Hava durumu takip uygulaması. OpenWeather API entegrasyonu ile anlık hava durumu.",
-    image: null,
-    technologies: ["React", "API", "Chart.js"],
-    githubUrl: "https://github.com/",
-    liveUrl: null,
-    featured: false,
-  },
-  {
-    id: 4,
-    title: "Blog Platform",
-    description:
-      "Full-stack blog platformu. Markdown desteği ve yorum sistemi.",
-    image: null,
-    technologies: ["Next.js", "PostgreSQL", "Prisma"],
-    githubUrl: "https://github.com/",
-    liveUrl: "https://example.com/",
-    featured: true,
-  },
+export const techStack = [
+  "React",
+  "Next.js",
+  "JavaScript",
+  "HTML / CSS",
+  "C#",
+  "SQL Server",
+  "PHP",
+  "Git & GitHub",
+  "Unity",
 ];
 
 export const experiences = [
@@ -99,16 +209,17 @@ export const experiences = [
     position: "Frontend Developer",
     duration: "2024 - Günümüz",
     description:
-      "React ile modern web uygulamaları geliştirme. Ekip içi code review ve mentörlük.",
-    technologies: ["React", "TypeScript", "Redux"],
+      "React ile modern web uygulamaları geliştirme, performans iyileştirme ve ekip içi code review.",
+    technologies: ["React", "JavaScript", "CSS"],
   },
   {
     id: 2,
     company: "Startup",
-    position: "Junior Developer",
+    position: "Junior Full Stack Developer",
     duration: "2023 - 2024",
-    description: "Full-stack geliştirme. Yeni özellikler ekleme ve bug fix.",
-    technologies: ["JavaScript", "Node.js"],
+    description:
+      "Web panelleri ve API entegrasyonları geliştirme, yeni özelliklerin canlıya alınması.",
+    technologies: ["JavaScript", "C#", "SQL"],
   },
   {
     id: 3,
@@ -116,16 +227,7 @@ export const experiences = [
     position: "Web Developer",
     duration: "2022 - 2023",
     description:
-      "Çeşitli müşteriler için web siteleri ve uygulamalar geliştirme.",
-    technologies: ["HTML", "CSS", "JavaScript", "WordPress"],
+      "İşletmeler için kurumsal web siteleri, özel arayüzler ve bakım çalışmaları.",
+    technologies: ["HTML", "CSS", "JavaScript", "PHP"],
   },
-];
-
-export const navLinks = [
-  { name: "Ana Sayfa", href: "#home" },
-  { name: "Hakkımda", href: "#about" },
-  { name: "Yetenekler", href: "#skills" },
-  { name: "Projeler", href: "#projects" },
-  { name: "Deneyim", href: "#experience" },
-  { name: "İletişim", href: "#contact" },
 ];
