@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { FaArrowRight, FaGithub, FaStar, FaCodeBranch, FaExternalLinkAlt } from 'react-icons/fa';
 import { featuredProjects, socialLinks } from '../data/portfolioData';
 import useGithubRepos from '../hooks/useGithubRepos';
+import ScaledIframe from './ScaledIframe';
 import './Projects.css';
 
 const Projects = () => {
@@ -49,6 +50,10 @@ const Projects = () => {
                       alt={project.title}
                       className="project-preview-img"
                     />
+                  </div>
+                ) : project.useLivePreview && project.liveUrl ? (
+                  <div className="project-preview-frame project-preview-image-frame">
+                    <ScaledIframe src={project.liveUrl} title={project.title} />
                   </div>
                 ) : (
                   <div className={`project-preview-frame preview-theme-${project.theme}`}>

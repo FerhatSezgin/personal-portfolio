@@ -127,6 +127,27 @@ export const featuredProjects = [
     ],
   },
   {
+    id: "ridvan-hali",
+    title: "Rıdvan Halı Web Sitesi",
+    category: "Müşteri projesi",
+    domain: "ferhatsezgin.github.io/ridvanhali-web-sitesi",
+    image: null,
+    useLivePreview: true,
+    description:
+      "Rıdvan Halı için tasarlanmış, ürün ve hizmetleri modern ve mobil uyumlu bir vitrinle sunan kurumsal web sitesi.",
+    technologies: ["HTML / CSS", "JavaScript", "Responsive"],
+    githubUrl: "https://github.com/FerhatSezgin/ridvanhali-web-sitesi",
+    liveUrl: "https://ferhatsezgin.github.io/ridvanhali-web-sitesi/",
+    theme: "light",
+    mockupTag: "KURUMSAL WEB SİTESİ",
+    mockupTitle: "Rıdvan Halı Kurumsal Vitrin.",
+    mockupMetrics: [
+      { label: "Tasarım", value: "Modern" },
+      { label: "Uyum", value: "Mobil" },
+      { label: "Hız", value: "Yüksek" },
+    ],
+  },
+  {
     id: "muhasebe-app",
     title: "Muhasebe Uygulaması",
     category: "Kendi ürünüm",
@@ -162,25 +183,6 @@ export const featuredProjects = [
       { label: "Seviye", value: "20+" },
       { label: "Skor", value: "128 IQ" },
       { label: "Süre", value: "04:12" },
-    ],
-  },
-  {
-    id: "e-ticaret",
-    title: "E-Ticaret Platformu",
-    category: "Web uygulaması",
-    domain: "shop.example.com",
-    description:
-      "Ürün filtreleme, sepet yönetimi ve ödeme akışına sahip modern, mobil öncelikli e-ticaret arayüzü.",
-    technologies: ["React", "Node.js", "MongoDB"],
-    githubUrl: "https://github.com/FerhatSezgin",
-    liveUrl: null,
-    theme: "dark-blue",
-    mockupTag: "ONLINE MAĞAZA",
-    mockupTitle: "Hızlı ve sade alışveriş deneyimi.",
-    mockupMetrics: [
-      { label: "Sipariş", value: "1.2K+" },
-      { label: "Dönüşüm", value: "%4.2" },
-      { label: "Hız", value: "99/100" },
     ],
   },
 ];

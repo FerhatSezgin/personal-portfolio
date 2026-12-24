@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { FaArrowRight } from 'react-icons/fa';
 import { personalInfo, featuredProjects } from '../data/portfolioData';
+import ScaledIframe from './ScaledIframe';
 import './Hero.css';
 
 const Hero = () => {
@@ -38,45 +39,29 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Back Browser Window (Dark SaaS Preview) */}
-            <div className="browser-window browser-window-back">
+            {/* Back Browser Window (Rıdvan Halı Live Preview) */}
+            <a
+              href="https://ferhatsezgin.github.io/ridvanhali-web-sitesi/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="browser-window browser-window-back"
+              aria-label="Rıdvan Halı Web Sitesi projesini aç"
+            >
               <div className="browser-bar">
                 <div className="browser-dots">
                   <span />
                   <span />
                   <span />
                 </div>
-                <div className="browser-url">muhasebe.ferhatsezgin.dev</div>
+                <div className="browser-url">ridvanhali-web-sitesi</div>
               </div>
-              <div className="browser-body browser-body-dark">
-                <div className="mini-nav">
-                  <span className="mini-logo">FS Panel</span>
-                  <div className="mini-nav-links">
-                    <span />
-                    <span />
-                    <span className="mini-cta-pill" />
-                  </div>
-                </div>
-                <div className="mini-hero-dark">
-                  <span className="mini-badge">Finans &amp; Cari Takip</span>
-                  <div className="mini-title-dark">İşletmenizin finansı tek ekranda.</div>
-                  <div className="mini-stats-row">
-                    <div className="mini-stat-box">
-                      <span>Gelir</span>
-                      <strong>₺148K</strong>
-                    </div>
-                    <div className="mini-stat-box">
-                      <span>Cari</span>
-                      <strong>64</strong>
-                    </div>
-                    <div className="mini-stat-box">
-                      <span>Skor</span>
-                      <strong>99%</strong>
-                    </div>
-                  </div>
-                </div>
+              <div className="browser-screenshot-wrap">
+                <ScaledIframe
+                  src="https://ferhatsezgin.github.io/ridvanhali-web-sitesi/"
+                  title="Rıdvan Halı Web Sitesi"
+                />
               </div>
-            </div>
+            </a>
 
             {/* Front Browser Window (SuratPaket Real Screenshot) */}
             <a
