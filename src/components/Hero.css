@@ -222,11 +222,19 @@
   color: #ffffff;
 }
 
-.browser-body-light {
-  background: linear-gradient(135deg, #1e293b 0%, #334155 55%, #0f172a 100%);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
+.browser-screenshot-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9.2;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.browser-screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
 .mini-showcase-banner {

@@ -37,7 +37,6 @@ const Hero = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            aria-hidden="true"
           >
             {/* Back Browser Window (Dark SaaS Preview) */}
             <div className="browser-window browser-window-back">
@@ -79,39 +78,30 @@ const Hero = () => {
               </div>
             </div>
 
-            {/* Front Browser Window (Clean Light Showcase Preview) */}
-            <div className="browser-window browser-window-front">
+            {/* Front Browser Window (SuratPaket Real Screenshot) */}
+            <a
+              href="https://suratpaket.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="browser-window browser-window-front"
+              aria-label="SuratPaket projesini aç"
+            >
               <div className="browser-bar">
                 <div className="browser-dots">
                   <span />
                   <span />
                   <span />
                 </div>
-                <div className="browser-url">ferhatsezgin.dev</div>
+                <div className="browser-url">suratpaket.com</div>
               </div>
-              <div className="browser-body browser-body-light">
-                <div className="mini-showcase-banner">
-                  <span className="mini-showcase-kicker">MODERN WEB &amp; UYGULAMA</span>
-                  <div className="mini-showcase-heading">
-                    Hızlı, sade ve dönüşüm odaklı arayüzler
-                  </div>
-                  <div className="mini-showcase-metrics">
-                    <div>
-                      <strong>10+</strong>
-                      <span>Proje</span>
-                    </div>
-                    <div>
-                      <strong>99</strong>
-                      <span>Performans</span>
-                    </div>
-                    <div>
-                      <strong>2+ Yıl</strong>
-                      <span>Deneyim</span>
-                    </div>
-                  </div>
-                </div>
+              <div className="browser-screenshot-wrap">
+                <img
+                  src="/projects/suratpaket.jpg"
+                  alt="SuratPaket - Yeni Nesil Akıllı Kurye Operasyon Sistemi"
+                  className="browser-screenshot"
+                />
               </div>
-            </div>
+            </a>
           </motion.div>
         </div>
 

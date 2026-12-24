@@ -107,6 +107,26 @@ export const services = [
 
 export const featuredProjects = [
   {
+    id: "surat-paket",
+    title: "SuratPaket",
+    category: "Kendi ürünüm",
+    domain: "suratpaket.com",
+    image: "/projects/suratpaket.jpg",
+    description:
+      "Yemeksepeti, Trendyol Go ve Migros Yemek siparişlerini anında yakalayan, akıllı atama algoritmasıyla kuryelerle eşleştiren bulut tabanlı kurye operasyon platformu.",
+    technologies: ["React", "Next.js", "Canlı Takip", "SaaS"],
+    githubUrl: "https://github.com/FerhatSezgin",
+    liveUrl: "https://suratpaket.com/",
+    theme: "dark",
+    mockupTag: "KURYE & TESLİMAT PLATFORMU",
+    mockupTitle: "Teslimat süreçlerinizi tek noktadan yönetin.",
+    mockupMetrics: [
+      { label: "Yakalama", value: "1 sn" },
+      { label: "Tasarruf", value: "%30" },
+      { label: "SLA", value: "99.9%" },
+    ],
+  },
+  {
     id: "muhasebe-app",
     title: "Muhasebe Uygulaması",
     category: "Kendi ürünüm",
@@ -116,7 +136,7 @@ export const featuredProjects = [
     technologies: ["C#", "SQL Server", "Raporlama"],
     githubUrl: "https://github.com/FerhatSezgin/muhasebeuygulamasi",
     liveUrl: null,
-    theme: "dark",
+    theme: "slate",
     mockupTag: "FİNANS & CARİ TAKİP",
     mockupTitle: "İşletmenizin finansı tek ekranda.",
     mockupMetrics: [
@@ -154,32 +174,13 @@ export const featuredProjects = [
     technologies: ["React", "Node.js", "MongoDB"],
     githubUrl: "https://github.com/FerhatSezgin",
     liveUrl: null,
-    theme: "slate",
+    theme: "dark-blue",
     mockupTag: "ONLINE MAĞAZA",
     mockupTitle: "Hızlı ve sade alışveriş deneyimi.",
     mockupMetrics: [
       { label: "Sipariş", value: "1.2K+" },
       { label: "Dönüşüm", value: "%4.2" },
       { label: "Hız", value: "99/100" },
-    ],
-  },
-  {
-    id: "task-manager",
-    title: "Task Management App",
-    category: "Web uygulaması",
-    domain: "tasks.example.com",
-    description:
-      "Ekipler için sürükle-bırak destekli Kanban panosu, gerçek zamanlı görev takibi ve proje özetleri.",
-    technologies: ["React", "Next.js", "Firebase"],
-    githubUrl: "https://github.com/FerhatSezgin",
-    liveUrl: null,
-    theme: "dark-blue",
-    mockupTag: "PROJE YÖNETİMİ",
-    mockupTitle: "Ekip görevlerini zahmetsizce planla.",
-    mockupMetrics: [
-      { label: "Tamamlanan", value: "86%" },
-      { label: "Aktif Sprint", value: "4" },
-      { label: "Ekip", value: "12" },
     ],
   },
 ];

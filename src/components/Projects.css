@@ -29,6 +29,22 @@
   box-shadow: var(--shadow-mockup);
 }
 
+.project-preview-image-frame {
+  background-color: var(--bg-subtle);
+}
+
+.project-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform var(--transition-base);
+}
+
+.project-showcase-card:hover .project-preview-img {
+  transform: scale(1.02);
+}
+
 /* Preview Themes */
 .preview-theme-dark {
   background: radial-gradient(circle at top right, #1e293b 0%, #090d16 70%);

@@ -42,29 +42,39 @@ const Projects = () => {
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.45, delay: index * 0.08 }}
               >
-                <div className={`project-preview-frame preview-theme-${project.theme}`}>
-                  <div className="preview-topbar">
-                    <div className="preview-dots">
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                    <span className="preview-domain">{project.domain}</span>
+                {project.image ? (
+                  <div className="project-preview-frame project-preview-image-frame">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="project-preview-img"
+                    />
                   </div>
+                ) : (
+                  <div className={`project-preview-frame preview-theme-${project.theme}`}>
+                    <div className="preview-topbar">
+                      <div className="preview-dots">
+                        <span />
+                        <span />
+                        <span />
+                      </div>
+                      <span className="preview-domain">{project.domain}</span>
+                    </div>
 
-                  <div className="preview-canvas">
-                    <span className="preview-kicker">{project.mockupTag}</span>
-                    <div className="preview-headline">{project.mockupTitle}</div>
-                    <div className="preview-metrics">
-                      {project.mockupMetrics.map((metric) => (
-                        <div key={metric.label} className="preview-metric-pill">
-                          <strong>{metric.value}</strong>
-                          <span>{metric.label}</span>
-                        </div>
-                      ))}
+                    <div className="preview-canvas">
+                      <span className="preview-kicker">{project.mockupTag}</span>
+                      <div className="preview-headline">{project.mockupTitle}</div>
+                      <div className="preview-metrics">
+                        {project.mockupMetrics.map((metric) => (
+                          <div key={metric.label} className="preview-metric-pill">
+                            <strong>{metric.value}</strong>
+                            <span>{metric.label}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
 
                 <div className="project-card-meta">
                   <span className="project-category">{project.category}</span>
